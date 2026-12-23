@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awadh Care Hospital Pharmacy · Weekly stock register (demo)</title>
+  <meta name="description" content="Pitch demo: a rule-ready hospital pharmacy website with a dated weekly stock register, PTR and PTC prices, licence record, and printable counter QR poster. All data is synthetic.">
+  <meta name="theme-color" content="#0b2b58">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mukta-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#register">Skip to this week's stock</a>
+
+  <aside class="demo-strip" aria-label="Demo notice">
+    <div class="wrap strip-inner">
+      <p><span class="demo-flag">Pitch demo</span> Awadh Care is a fictional pharmacy. Every number on this page is synthetic.</p>
+      <p class="strip-right">For UP pharmacy owners</p>
+    </div>
+  </aside>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top" aria-label="Awadh Care Hospital Pharmacy, back to top">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-copy">
+          <span class="brand-name">Awadh Care</span>
+          <span class="brand-sub">Hospital Pharmacy · Lucknow</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#register">Weekly stock</a>
+        <a href="#prices">PTR / PTC</a>
+        <a href="#licence">Licence</a>
+        <a href="#visit">Find us</a>
+      </nav>
+      <button class="btn btn-pitch" type="button" data-open-pitch aria-haspopup="dialog" aria-controls="pitch-sheet">Pitch sheet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="register-sheet hero-sheet">
+          <div class="sheet-margin" aria-hidden="true">
+            <span>Awadh Care</span>
+            <span>Stock register</span>
+            <span>Week 52</span>
+          </div>
+          <div class="sheet-main">
+            <div class="hero-grid">
+              <div class="hero-copy">
+                <h1 id="hero-title">Today's stock,<br><span class="h1-shift">on the record.</span></h1>
+                <p class="lede">Check what is in stock, what it costs, and who stands behind the counter. Dated every Wednesday.</p>
+
+                <form class="stock-search" id="stock-search" role="search" aria-label="Search this week's stock">
+                  <div class="search-field">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false">
+                      <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                      <path d="m15.5 15.5 5 5"></path>
+                    </svg>
+                    <label class="sr-only" for="stock-query">Search medicine, brand, or salt</label>
+                    <input id="stock-query" name="q" type="search" placeholder="Search medicine, brand, or salt" autocomplete="off" spellcheck="false" aria-describedby="search-help">
+                  </div>
+                  <button class="btn btn-primary" type="submit">Check stock</button>
+                </form>
+
+                <div class="quick-searches" aria-label="Quick searches">
+                  <span>Try</span>
+                  <button type="button" data-quick="ceftriaxone">Ceftriaxone</button>
+                  <button type="button" data-quick="insulin">Insulin</button>
+                  <button type="button" data-quick="ors">ORS</button>
+                </div>
+                <p class="search-help" id="search-help" role="status" aria-live="polite">18 demo medicines in this register.</p>
+              </div>
+
+              <aside class="hero-side" aria-label="Register summary">
+                <div class="stamp" aria-label="Updated 23 December 2026, week 52">
+                  <span class="stamp-top">Updated</span>
+                  <strong>23 Dec 2026</strong>
+                  <span class="stamp-bottom">Week 52</span>
+                </div>
+                <dl class="tally">
+                  <div class="tally-row">
+                    <dt><span class="mark mark-in" aria-hidden="true"></span>In stock</dt>
+                    <dd>12</dd>
+                  </div>
+                  <div class="tally-row">
+                    <dt><span class="mark mark-low" aria-hidden="true"></span>Low stock</dt>
+                    <dd>4</dd>
+                  </div>
+                  <div class="tally-row">
+                    <dt><span class="mark mark-out" aria-hidden="true"></span>Out of stock</dt>
+                    <dd>2</dd>
+                  </div>
+                </dl>
+                <div class="next-update">
+                  <span>Next register date</span>
+                  <strong>Wed, 30 Dec</strong>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="register-section" id="register" aria-labelledby="register-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="register-title">This week's stock.</h2>
+          <p>Every line carries the same three prices and a clear stock mark. Search by salt, brand, or manufacturer. It works in a browser without a login.</p>
+        </div>
+
+        <div class="register-toolbar">
+          <div class="filters" role="group" aria-label="Filter by stock status">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span>18</span></button>
+            <button class="filter" type="button" data-filter="in" aria-pressed="false">In stock <span>12</span></button>
+            <button class="filter" type="button" data-filter="low" aria-pressed="false">Low stock <span>4</span></button>
+            <button class="filter" type="button" data-filter="out" aria-pressed="false">Out of stock <span>2</span></button>
+          </div>
+          <p class="results-count" id="results-count" tabindex="-1">Showing 8 of 18 medicines</p>
+        </div>
+
+        <div class="table-sheet">
+          <table class="stock-table" id="stock-table">
+            <caption class="sr-only">Weekly stock register for the demo hospital pharmacy, updated 23 December 2026. Prices are in Indian rupees.</caption>
+            <colgroup>
+              <col class="col-med">
+              <col class="col-pack">
+              <col class="col-price">
+              <col class="col-price">
+              <col class="col-price">
+              <col class="col-status">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Medicine</th>
+                <th scope="col">Pack</th>
+                <th scope="col" class="num"><span>MRP</span><small>ceiling</small></th>
+                <th scope="col" class="num"><span>PTR</span><small>pharmacy pays</small></th>
+                <th scope="col" class="num"><span>PTC</span><small>patient pays</small></th>
+                <th scope="col"><span>This week</span><small>as of 23 Dec</small></th>
+              </tr>
+            </thead>
+            <tbody id="stock-rows">
+              <tr data-status="in" data-name="paracetamol acetaminophen paracare 650 gomti formulations tablet fever pain">
+                <td class="med"><span class="med-name">Paracetamol 650 mg</span><span class="med-brand">Paracare 650 · Gomti Formulations</span></td>
+                <td class="pack" data-label="Pack">15 tablets</td>
+                <td class="num price-mrp" data-label="MRP">₹34.00</td>
+                <td class="num price-ptr" data-label="PTR">₹21.50</td>
+                <td class="num price-ptc" data-label="PTC">₹25.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="ceftriaxone cefira 1g awadh demo labs injection antibiotic">
+                <td class="med"><span class="med-name">Ceftriaxone 1 g injection</span><span class="med-brand">Cefira 1g · Awadh Demo Labs</span></td>
+                <td class="pack" data-label="Pack">1 vial</td>
+                <td class="num price-mrp" data-label="MRP">₹520.00</td>
+                <td class="num price-ptr" data-label="PTR">₹318.00</td>
+                <td class="num price-ptc" data-label="PTC">₹364.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="pantoprazole pantogard 40 saryu pharma tablet acidity">
+                <td class="med"><span class="med-name">Pantoprazole 40 mg</span><span class="med-brand">Pantogard 40 · Saryu Pharma</span></td>
+                <td class="pack" data-label="Pack">15 tablets</td>
+                <td class="num price-mrp" data-label="MRP">₹148.00</td>
+                <td class="num price-ptr" data-label="PTR">₹92.00</td>
+                <td class="num price-ptc" data-label="PTC">₹104.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="low" data-name="azithromycin azirite 500 gomti formulations tablet antibiotic">
+                <td class="med"><span class="med-name">Azithromycin 500 mg</span><span class="med-brand">Azirite 500 · Gomti Formulations</span></td>
+                <td class="pack" data-label="Pack">5 tablets</td>
+                <td class="num price-mrp" data-label="MRP">₹122.00</td>
+                <td class="num price-ptr" data-label="PTR">₹78.00</td>
+                <td class="num price-ptc" data-label="PTC">₹89.00</td>
+                <td class="status"><span class="stock stock-low"><span class="mark mark-low" aria-hidden="true"></span>Low stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="metformin glycobal 500 saryu pharma tablet diabetes">
+                <td class="med"><span class="med-name">Metformin 500 mg</span><span class="med-brand">Glycobal 500 · Saryu Pharma</span></td>
+                <td class="pack" data-label="Pack">20 tablets</td>
+                <td class="num price-mrp" data-label="MRP">₹58.00</td>
+                <td class="num price-ptr" data-label="PTR">₹36.00</td>
+                <td class="num price-ptc" data-label="PTC">₹41.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="amlodipine amlogent 5 awadh demo labs tablet blood pressure">
+                <td class="med"><span class="med-name">Amlodipine 5 mg</span><span class="med-brand">Amlogent 5 · Awadh Demo Labs</span></td>
+                <td class="pack" data-label="Pack">15 tablets</td>
+                <td class="num price-mrp" data-label="MRP">₹72.00</td>
+                <td class="num price-ptr" data-label="PTR">₹44.00</td>
+                <td class="num price-ptc" data-label="PTC">₹51.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="ondansetron vomikare 4 gomti formulations tablet nausea">
+                <td class="med"><span class="med-name">Ondansetron 4 mg</span><span class="med-brand">Vomikare 4 · Gomti Formulations</span></td>
+                <td class="pack" data-label="Pack">10 tablets</td>
+                <td class="num price-mrp" data-label="MRP">₹64.00</td>
+                <td class="num price-ptr" data-label="PTR">₹39.00</td>
+                <td class="num price-ptc" data-label="PTC">₹46.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="atorvastatin stator 10 saryu pharma tablet cholesterol">
+                <td class="med"><span class="med-name">Atorvastatin 10 mg</span><span class="med-brand">Stator 10 · Saryu Pharma</span></td>
+                <td class="pack" data-label="Pack">15 tablets</td>
+                <td class="num price-mrp" data-label="MRP">₹118.00</td>
+                <td class="num price-ptr" data-label="PTR">₹70.00</td>
+                <td class="num price-ptc" data-label="PTC">₹82.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="low" data-name="dexamethasone dexacare 8 awadh demo labs injection vial steroid">
+                <td class="med"><span class="med-name">Dexamethasone 8 mg injection</span><span class="med-brand">Dexacare 8 · Awadh Demo Labs</span></td>
+                <td class="pack" data-label="Pack">2 ml vial</td>
+                <td class="num price-mrp" data-label="MRP">₹46.00</td>
+                <td class="num price-ptr" data-label="PTR">₹27.00</td>
+                <td class="num price-ptc" data-label="PTC">₹32.00</td>
+                <td class="status"><span class="stock stock-low"><span class="mark mark-low" aria-hidden="true"></span>Low stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="normal saline 0.9% ns safe 500 gomti formulations bottle iv fluid">
+                <td class="med"><span class="med-name">Normal saline 0.9%, 500 ml</span><span class="med-brand">NS-Safe 500 · Gomti Formulations</span></td>
+                <td class="pack" data-label="Pack">1 bottle</td>
+                <td class="num price-mrp" data-label="MRP">₹64.00</td>
+                <td class="num price-ptr" data-label="PTR">₹41.00</td>
+                <td class="num price-ptc" data-label="PTC">₹46.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="ringer lactate rl flow 500 gomti formulations bottle iv fluid">
+                <td class="med"><span class="med-name">Ringer's lactate, 500 ml</span><span class="med-brand">RL-Flow 500 · Gomti Formulations</span></td>
+                <td class="pack" data-label="Pack">1 bottle</td>
+                <td class="num price-mrp" data-label="MRP">₹78.00</td>
+                <td class="num price-ptr" data-label="PTR">₹48.00</td>
+                <td class="num price-ptc" data-label="PTC">₹54.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="low" data-name="insulin human insuwave 100 saryu pharma vial diabetes">
+                <td class="med"><span class="med-name">Insulin human 100 IU/ml</span><span class="med-brand">Insuwave 100 · Saryu Pharma</span></td>
+                <td class="pack" data-label="Pack">10 ml vial</td>
+                <td class="num price-mrp" data-label="MRP">₹385.00</td>
+                <td class="num price-ptr" data-label="PTR">₹268.00</td>
+                <td class="num price-ptc" data-label="PTC">₹298.00</td>
+                <td class="status"><span class="stock stock-low"><span class="mark mark-low" aria-hidden="true"></span>Low stock</span></td>
+              </tr>
+              <tr data-status="out" data-name="amoxicillin amoxifine 500 awadh demo labs capsule capsules antibiotic">
+                <td class="med"><span class="med-name">Amoxicillin 500 mg capsule</span><span class="med-brand">Amoxifine 500 · Awadh Demo Labs</span></td>
+                <td class="pack" data-label="Pack">10 capsules</td>
+                <td class="num price-mrp" data-label="MRP">₹98.00</td>
+                <td class="num price-ptr" data-label="PTR">₹62.00</td>
+                <td class="num price-ptc" data-label="PTC">₹72.00</td>
+                <td class="status"><span class="stock stock-out"><span class="mark mark-out" aria-hidden="true"></span>Out of stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="ibuprofen ibupain 400 gomti formulations tablet pain">
+                <td class="med"><span class="med-name">Ibuprofen 400 mg</span><span class="med-brand">Ibupain 400 · Gomti Formulations</span></td>
+                <td class="pack" data-label="Pack">10 tablets</td>
+                <td class="num price-mrp" data-label="MRP">₹36.00</td>
+                <td class="num price-ptr" data-label="PTR">₹22.00</td>
+                <td class="num price-ptc" data-label="PTC">₹26.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="ors powder rehydra 21.8 saryu pharma sachet dehydration oral rehydration">
+                <td class="med"><span class="med-name">ORS powder 21.8 g</span><span class="med-brand">Rehydra 21.8 · Saryu Pharma</span></td>
+                <td class="pack" data-label="Pack">1 sachet</td>
+                <td class="num price-mrp" data-label="MRP">₹22.00</td>
+                <td class="num price-ptr" data-label="PTR">₹13.50</td>
+                <td class="num price-ptc" data-label="PTC">₹16.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="out" data-name="tetanus toxoid tetanus-d awadh demo labs vial injection vaccine">
+                <td class="med"><span class="med-name">Tetanus toxoid 0.5 ml</span><span class="med-brand">Tetanus-D · Awadh Demo Labs</span></td>
+                <td class="pack" data-label="Pack">0.5 ml vial</td>
+                <td class="num price-mrp" data-label="MRP">₹42.00</td>
+                <td class="num price-ptr" data-label="PTR">₹25.00</td>
+                <td class="num price-ptc" data-label="PTC">₹29.00</td>
+                <td class="status"><span class="stock stock-out"><span class="mark mark-out" aria-hidden="true"></span>Out of stock</span></td>
+              </tr>
+              <tr data-status="in" data-name="clopidogrel clopivid 75 saryu pharma tablet blood thinner">
+                <td class="med"><span class="med-name">Clopidogrel 75 mg</span><span class="med-brand">Clopivid 75 · Saryu Pharma</span></td>
+                <td class="pack" data-label="Pack">15 tablets</td>
+                <td class="num price-mrp" data-label="MRP">₹144.00</td>
+                <td class="num price-ptr" data-label="PTR">₹86.00</td>
+                <td class="num price-ptc" data-label="PTC">₹99.00</td>
+                <td class="status"><span class="stock stock-in"><span class="mark mark-in" aria-hidden="true"></span>In stock</span></td>
+              </tr>
+              <tr data-status="low" data-name="salbutamol breatheasy 100 awadh demo labs inhaler asthma">
+                <td class="med"><span class="med-name">Salbutamol 100 mcg inhaler</span><span class="med-brand">Breatheasy 100 · Awadh Demo Labs</span></td>
+                <td class="pack" data-label="Pack">200 doses</td>
+                <td class="num price-mrp" data-label="MRP">₹210.00</td>
+                <td class="num price-ptr" data-label="PTR">₹134.00</td>
+                <td class="num price-ptc" data-label="PTC">₹154.00</td>
+                <td class="status"><span class="stock stock-low"><span class="mark mark-low" aria-hidden="true"></span>Low stock</span></td>
+              </tr>
+              <tr id="empty-row" hidden>
+                <td class="empty-cell" colspan="6">
+                  <p><strong>No match in this week's register.</strong></p>
+                  <p>Try a salt name like paracetamol, or a shorter word. Stock changes every Wednesday.</p>
+                  <button class="btn btn-outline" type="button" id="clear-search">Clear search</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-foot">
+          <button class="btn btn-outline" type="button" id="show-more" hidden>Show all 18 medicines</button>
+          <p class="table-foot-note">Prices are in Indian rupees. Stock is a weekly status, not a live count.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="prices" id="prices" aria-labelledby="prices-title">
+      <div class="wrap prices-grid">
+        <div class="prices-copy">
+          <h2 id="prices-title">The three prices,<br>explained.</h2>
+          <p class="lede lede-light">A hospital counter has to show what the pharmacy pays, what the patient pays, and the printed ceiling. Here is how the three numbers fit together.</p>
+          <dl class="price-defs">
+            <div>
+              <dt>PTR</dt>
+              <dd><strong>Price to retailer.</strong> What the pharmacy pays for the medicine.</dd>
+            </div>
+            <div>
+              <dt>PTC</dt>
+              <dd><strong>Price to consumer.</strong> What the patient pays at this counter.</dd>
+            </div>
+            <div>
+              <dt>MRP</dt>
+              <dd><strong>Maximum retail price.</strong> The printed ceiling. PTC cannot cross it.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="example-sheet" aria-labelledby="example-title">
+          <div class="example-head">
+            <div>
+              <h3 id="example-title">Ceftriaxone 1 g injection</h3>
+              <p>Cefira 1g · Awadh Demo Labs · 1 vial</p>
+            </div>
+            <span class="example-tag">From this week's register</span>
+          </div>
+
+          <div class="price-ladder">
+            <div class="bar-row">
+              <span class="bar-code">PTR</span>
+              <div class="bar-track"><span class="bar-fill bar-ptr" style="--w: 61.15%"></span></div>
+              <span class="bar-value bar-value-ptr">₹318.00</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-code">PTC</span>
+              <div class="bar-track"><span class="bar-fill bar-ptc" style="--w: 70.00%"></span></div>
+              <span class="bar-value bar-value-ptc">₹364.00</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-code">MRP</span>
+              <div class="bar-track"><span class="bar-fill bar-mrp" style="--w: 100%"></span></div>
+              <span class="bar-value">₹520.00</span>
+            </div>
+          </div>
+          <p class="ladder-caption">Bar length compares each price with the MRP ceiling.</p>
+
+          <div class="example-calc">
+            <p>In this example, the patient pays <strong>₹156 below the printed ceiling</strong>.</p>
+            <p>PTC above MRP is held back from the public page. MRP at 10 times PTR or more is flagged for the owner to review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="licence-section" id="licence" aria-labelledby="licence-title">
+      <div class="wrap">
+        <div class="section-head licence-head">
+          <h2 id="licence-title">Licence and pharmacist, where an inspector can find them.</h2>
+          <p>The record is plain, complete, and dated. Licence copies stay private. The public page carries only what the rule asks for.</p>
+        </div>
+
+        <div class="licence-grid">
+          <article class="doc licence-doc" aria-labelledby="licence-doc-title">
+            <div class="doc-top">
+              <span class="doc-label">Licence record</span>
+              <span class="doc-ref">Demo record 01</span>
+            </div>
+            <h3 id="licence-doc-title">Retail sale licence</h3>
+            <dl class="record-list">
+              <div>
+                <dt>Licence holder</dt>
+                <dd>Awadh Care Demo Healthcare Pvt Ltd <span class="demo-inline">(synthetic)</span></dd>
+              </div>
+              <div>
+                <dt>Licence forms</dt>
+                <dd>Form 20 and Form 21, retail sale</dd>
+              </div>
+              <div>
+                <dt>Licence numbers</dt>
+                <dd class="num-line">UP-LKO-20-DEMO-0417<br>UP-LKO-21-DEMO-0418</dd>
+              </div>
+              <div>
+                <dt>Licensed premises</dt>
+                <dd>Ground floor, 12 Demo Market, Gomti Nagar Extension, Lucknow, Uttar Pradesh 226010</dd>
+              </div>
+              <div>
+                <dt>Valid until</dt>
+                <dd class="num-line">31 March 2029</dd>
+              </div>
+            </dl>
+            <div class="doc-stamp" aria-label="Demo stamp: number matches uploaded paper. Not a government verification.">
+              <span>Demo record</span>
+              <strong>Number matches uploaded paper</strong>
+              <span>Not a government verification</span>
+            </div>
+          </article>
+
+          <article class="doc pharmacist-doc" aria-labelledby="pharmacist-title">
+            <div class="pharmacist-top">
+              <div class="pharmacist-photo" role="img" aria-label="Placeholder for the pharmacist photo. Photo added with consent.">
+                <span class="photo-initials" aria-hidden="true">MS</span>
+                <span class="photo-note" aria-hidden="true">Photo on consent</span>
+              </div>
+              <div>
+                <p class="doc-label">Pharmacist in charge</p>
+                <h3 id="pharmacist-title">Meera Srivastava</h3>
+                <p class="pharmacist-role">Registered pharmacist</p>
+              </div>
+            </div>
+            <dl class="record-list record-list-tight">
+              <div>
+                <dt>Registration no.</dt>
+                <dd class="num-line">UP-PC-48217 <span class="demo-inline">(demo)</span></dd>
+              </div>
+              <div>
+                <dt>Council</dt>
+                <dd>Uttar Pradesh Pharmacy Council <span class="demo-inline">(demo)</span></dd>
+              </div>
+              <div>
+                <dt>Display consent</dt>
+                <dd>Name and photo approved for this site <span class="demo-inline">(demo)</span></dd>
+              </div>
+            </dl>
+            <p class="doc-note">If the pharmacist does not consent to a photo, the site shows the name and registration number only.</p>
+          </article>
+
+          <aside class="poster-slip" aria-labelledby="poster-title">
+            <div class="poster-band">
+              <span>Counter poster</span>
+              <strong>Awadh Care</strong>
+            </div>
+            <div class="poster-body">
+              <h3 id="poster-title">Scan for this week's stock.</h3>
+              <img class="poster-qr" src="assets/counter-qr.svg" width="280" height="280" alt="QR code that opens the live Awadh Care demo stock page">
+              <p class="poster-url">gaurav09x.github.io/pharmacy-website-pitch-pack/hospital-demo/</p>
+              <p class="poster-small">Opens this live demo page on your phone. All stock and shop details are synthetic.</p>
+              <button class="btn btn-blue btn-print-poster" type="button" id="print-poster">Print counter poster</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="licence-foot">
+          <p><strong>What the badge means.</strong> The number matches the licence paper uploaded to the dashboard. It is not a government check. Licence copies are not public.</p>
+          <p><strong>What we never publish.</strong> Prescriptions, patient details, or retail purchase prices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-grid">
+        <div class="visit-copy">
+          <h2 id="visit-title">Find the counter.</h2>
+          <p class="lede">The register is online. The medicines are on the ground floor of the hospital block, beside the outpatient billing desk.</p>
+        </div>
+
+        <div class="visit-slip">
+          <address class="visit-address">
+            <strong>Awadh Care Hospital Pharmacy <span class="demo-inline">(demo)</span></strong><br>
+            12 Demo Market, Gomti Nagar Extension<br>
+            Lucknow, Uttar Pradesh 226010
+          </address>
+          <dl class="hours">
+            <div><dt>Monday to Saturday</dt><dd>8:00 am to 9:00 pm</dd></div>
+            <div><dt>Sunday</dt><dd>9:00 am to 2:00 pm</dd></div>
+            <div><dt>Counter phone</dt><dd>+91 00000 00000 <span class="demo-inline">(demo)</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="owner-band" id="owners" aria-labelledby="owners-title">
+      <div class="wrap owner-grid">
+        <div class="owner-copy">
+          <h2 id="owners-title">This is the website.<br>Here is the weekly job.</h2>
+          <p>Pick who keeps the register fresh: your staff, or our team. The site, licence record, dated stock page, PTR/PTC list, and counter poster are included.</p>
+          <ul class="owner-list" aria-label="Included in the service">
+            <li>Licence and pharmacist record</li>
+            <li>Dated weekly stock page</li>
+            <li>Hospital PTR, PTC, and MRP list</li>
+            <li>Printable counter QR poster</li>
+          </ul>
+          <div class="owner-actions">
+            <button class="btn btn-blue" type="button" data-open-pitch aria-haspopup="dialog" aria-controls="pitch-sheet">Open the pitch sheet</button>
+          </div>
+        </div>
+
+        <div class="owner-plans" aria-label="Hospital pharmacy plans">
+          <div class="plan-row">
+            <div>
+              <span class="plan-name">Self-update</span>
+              <span class="plan-who">Your staff sends the stock sheet</span>
+            </div>
+            <div class="plan-price">
+              <strong>₹9,999</strong>
+              <span>per year</span>
+            </div>
+          </div>
+          <div class="plan-row">
+            <div>
+              <span class="plan-name">Done for you <span class="plan-flag">3-month pilot</span></span>
+              <span class="plan-who">We publish it every week</span>
+            </div>
+            <div class="plan-price">
+              <strong>₹19,999</strong>
+              <span>per year</span>
+            </div>
+          </div>
+          <p class="plan-fine">Hospital counter. Setup is ₹5,999 for self-update or ₹6,999 for done-for-you, one time. GST is extra. Yearly price includes 2 months free. Demo prices; confirm before quoting.</p>
+          <p class="plan-pilot"><strong>Start done-for-you for 3 months.</strong> Move to self-update after; no new setup fee.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand brand-footer" href="#top" aria-label="Awadh Care Hospital Pharmacy, back to top">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-copy">
+            <span class="brand-name">Awadh Care</span>
+            <span class="brand-sub">Demo hospital pharmacy · Lucknow</span>
+          </span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#register">Weekly stock</a>
+          <a href="#prices">PTR / PTC</a>
+          <a href="#licence">Licence</a>
+          <a href="#visit">Find us</a>
+          <button class="footer-link" type="button" data-open-pitch aria-haspopup="dialog" aria-controls="pitch-sheet">Pitch sheet</button>
+        </nav>
+      </div>
+      <div class="footer-notes">
+        <p><strong>Demonstration site.</strong> Awadh Care Hospital Pharmacy is a fictional business. Licence numbers, registrations, prices, stock, hours, and the location are synthetic. The licence badge means the number matches the demo paper uploaded; it is not a government verification.</p>
+        <p>The UP FSDA rule details shown here follow public reporting, not the official order. Confirm the current order and any penalty with the district drug inspector or a chemists' association. We do not quote a fine amount here.</p>
+      </div>
+      <div class="footer-bottom">
+        <span>Demo build for client review. No data leaves this page.</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="pitch-dialog" id="pitch-sheet" aria-labelledby="pitch-title">
+    <div class="pitch-paper">
+      <div class="pitch-top">
+        <div>
+          <p class="pitch-ref">Pitch sheet · Demo</p>
+          <h2 id="pitch-title">The offer behind this demo.</h2>
+        </div>
+        <button class="icon-close" type="button" data-close-pitch aria-label="Close pitch sheet">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false">
+            <path d="M5 5l14 14M19 5 5 19"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="pitch-body">
+        <p class="pitch-lede">The client needs a dated record that is ready for inspection, and a weekly job that someone owns. The website is how they get it.</p>
+        <p class="pitch-rule"><strong>Reported UP FSDA rule, from 1 November 2026:</strong> retail and hospital pharmacies must show licence, pharmacist, and weekly stock details on their own website, with a counter QR. The official order is unverified. Confirm it with the district drug inspector.</p>
+
+        <div class="pitch-block">
+          <h3>Point to these four things</h3>
+          <ul class="pitch-proof">
+            <li><strong>Dated register.</strong> The stock page shows when it was last updated, and the counter QR opens the same page.</li>
+            <li><strong>Hospital prices.</strong> PTR, PTC, and MRP sit side by side. PTC above MRP is held back from the public page.</li>
+            <li><strong>Licence record.</strong> Forms, numbers, holder, premises, and pharmacist details live in one place. The badge is a paper match, not a government check.</li>
+            <li><strong>Two ways to run the week.</strong> Staff upload it, or we publish from WhatsApp within 24 hours.</li>
+          </ul>
+        </div>
+
+        <div class="pitch-block">
+          <h3>Prices to quote</h3>
+          <div class="pitch-table-wrap">
+            <table class="pitch-table">
+              <caption class="sr-only">Setup, monthly, and yearly prices for retail and hospital pharmacy plans. GST extra.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Pharmacy</th>
+                  <th scope="col">Self-update</th>
+                  <th scope="col">Done for you</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Retail</th>
+                  <td data-label="Self-update"><strong>₹3,999 setup</strong><span>₹499/month or ₹4,999/year</span></td>
+                  <td data-label="Done for you"><strong>₹4,999 setup</strong><span>₹999/month or ₹9,999/year</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Hospital / nursing home</th>
+                  <td data-label="Self-update"><strong>₹5,999 setup</strong><span>₹999/month or ₹9,999/year</span></td>
+                  <td data-label="Done for you"><strong>₹6,999 setup</strong><span>₹1,999/month or ₹19,999/year</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pitch-fine">GST extra at 18%. Yearly price includes 2 months free. The hospital plan includes the PTR/PTC list.</p>
+        </div>
+
+        <div class="pitch-two-col">
+          <div class="pitch-block">
+            <h3>The close</h3>
+            <blockquote>“Start with done-for-you for 3 months. If your staff learns it and wants to take over, we move you to self-update and cut the price. No new setup fee.”</blockquote>
+          </div>
+          <div class="pitch-block">
+            <h3>Ask for this week</h3>
+            <ul class="ask-list">
+              <li>Licence copy (both sides)</li>
+              <li>Pharmacist registration and photo consent</li>
+              <li>Last stock sheet in Excel or CSV</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pitch-actions">
+          <button class="btn btn-primary" type="button" id="copy-pilot">Copy pilot request</button>
+          <p id="copy-status" role="status" aria-live="polite">Ready to paste into WhatsApp or email.</p>
+        </div>
+
+        <p class="pitch-disclaimer">Demo prices and copy. We do not quote a fine. Do not promise government approval.</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
